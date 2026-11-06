@@ -14,7 +14,7 @@ if [ ! -f "$SQL_SCRIPT" ]; then
   exit 1
 fi
 
-# 1. Verificar que sqlcmd esté disponible
+# 1. Verificar o instalar sqlcmd automáticamente
 SQLCMD_BIN=""
 if command -v sqlcmd >/dev/null 2>&1; then
   SQLCMD_BIN="sqlcmd"
@@ -22,9 +22,24 @@ elif [ -x "/opt/mssql-tools18/bin/sqlcmd" ]; then
   SQLCMD_BIN="/opt/mssql-tools18/bin/sqlcmd"
 elif [ -x "/opt/mssql-tools/bin/sqlcmd" ]; then
   SQLCMD_BIN="/opt/mssql-tools/bin/sqlcmd"
+elif [ -x "/tmp/sqlcmd" ]; then
+  SQLCMD_BIN="/tmp/sqlcmd"
 else
-  echo "⚠️ 'sqlcmd' no está instalado en este entorno. Saltando carga automática (puedes ejecutar el script desde Query Editor en Azure)."
-  exit 0
+  echo "📥 'sqlcmd' no encontrado en el sistema. Descargando binario oficial autónomo (go-sqlcmd)..."
+  ARCH=$(uname -m)
+  SQLCMD_ARCH="amd64"
+  if [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; then
+    SQLCMD_ARCH="arm64"
+  fi
+
+  if curl -fsSL "https://github.com/microsoft/go-sqlcmd/releases/download/v1.8.2/sqlcmd-linux-${SQLCMD_ARCH}.tar.bz2" | tar -xj -C /tmp 2>/dev/null; then
+    chmod +x /tmp/sqlcmd
+    SQLCMD_BIN="/tmp/sqlcmd"
+    echo "✅ 'sqlcmd' descargado exitosamente en /tmp/sqlcmd"
+  else
+    echo "❌ Error crítico: No se pudo descargar 'sqlcmd' y no está instalado en el sistema."
+    exit 1
+  fi
 fi
 
 # 2. Detectar IP pública actual y abrir firewall temporalmente en Azure SQL

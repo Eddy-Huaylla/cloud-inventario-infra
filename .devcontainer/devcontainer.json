@@ -35,6 +35,6 @@
       ]
     }
   },
-  "postCreateCommand": "sudo sh -c 'grep -q \"precedence ::ffff:0:0/96  100\" /etc/gai.conf 2>/dev/null || echo \"precedence ::ffff:0:0/96  100\" >> /etc/gai.conf' && curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg && curl -fsSL https://packages.microsoft.com/config/ubuntu/22.04/prod.list | sudo tee /etc/apt/sources.list.d/mssql-release.list >/dev/null && sudo apt-get update && sudo ACCEPT_EULA=Y apt-get install -y mssql-tools18 unixodbc-dev && echo 'export PATH=\"$PATH:/opt/mssql-tools18/bin\"' >> ~/.bashrc",
+  "postCreateCommand": "sudo sh -c 'grep -q \"precedence ::ffff:0:0/96  100\" /etc/gai.conf 2>/dev/null || echo \"precedence ::ffff:0:0/96  100\" >> /etc/gai.conf' && curl -fsSL https://github.com/microsoft/go-sqlcmd/releases/download/v1.8.2/sqlcmd-linux-amd64.tar.bz2 | sudo tar -xj -C /usr/local/bin && sudo chmod +x /usr/local/bin/sqlcmd",
   "remoteUser": "vscode"
 }
