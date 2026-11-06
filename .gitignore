@@ -1,0 +1,48 @@
+# ===== Terraform =====
+# Directorio de inicialización de proveedores y módulos
+.terraform/
+**/.terraform/
+
+# Archivos de estado de Terraform (Contienen contraseñas y datos sensibles de la infraestructura)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Archivos de variables personalizadas con contraseñas reales
+terraform.tfvars
+*.auto.tfvars
+
+# Planes guardados y logs de error
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ===== Azure CLI =====
+.azure/
+
+# ===== Claves y Secretos =====
+*.pem
+*.key
+*.pub
+.env
+.env.local
+
+# ===== Sistema Operativo y Editor =====
+.DS_Store
+Thumbs.db
+*.log
+
+# ===== Scripts SQL Locales (La fuente oficial está en UPN-INVENTARIO2-BACKEND/database) =====
+database/
+*.sql
+
+# ===== Configuración Local de Agentes IA =====
+.agents
+.rtk
+AGENTS.md
+RTK.md
+CLAUDE.md
