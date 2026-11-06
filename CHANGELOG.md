@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-06
+
 ### Added
 - Initial release of the Infrastructure as Code (IaC) for UPN Inventario deployed on Microsoft Azure using Terraform.
 - Azure Resource Group provisioning (`rg-upn-inventario`) in the `mexicocentral` region (compatible with Azure for Students).
