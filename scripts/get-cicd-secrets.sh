@@ -22,6 +22,15 @@ echo "========================================================================"
 echo "• Variable Name : AZURE_STORAGE_ACCOUNT"
 echo "• Variable Value: $ST_WEB_NAME"
 echo ""
+echo "• Secret Name   : AZURE_STORAGE_CONNECTION_STRING"
+echo "• Secret Value  : (Copia toda la cadena de conexión de abajo)"
+echo "------------------------------------------------------------------------"
+az storage account show-connection-string \
+  --resource-group "$RG_NAME" \
+  --name "$ST_WEB_NAME" \
+  --query connectionString \
+  -o tsv 2>/dev/null || echo "⚠️ Inicia sesión con 'az login' para obtener la cadena automáticamente."
+echo ""
 
 echo "========================================================================"
 echo "🔑 2. SECRETOS PARA EL REPOSITORIO BACKEND (UPN-INVENTARIO2-BACKEND)"
