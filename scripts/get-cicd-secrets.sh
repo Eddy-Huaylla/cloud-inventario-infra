@@ -8,6 +8,7 @@ cd "$SCRIPT_DIR/../terraform" || exit 1
 
 RG_NAME=$(terraform output -raw resource_group_name 2>/dev/null)
 WEBAPP_NAME=$(terraform output -raw backend_webapp_name 2>/dev/null)
+BACKEND_API_URL=$(terraform output -raw backend_api_url 2>/dev/null)
 ST_WEB_NAME=$(terraform output -raw frontend_storage_account_name 2>/dev/null)
 
 if [ -z "$RG_NAME" ] || [ -z "$WEBAPP_NAME" ]; then
@@ -19,6 +20,9 @@ echo "========================================================================"
 echo "🔑 1. PARÁMETROS PARA EL REPOSITORIO FRONTEND (UPN-INVENTARIO2)"
 echo "   En GitHub -> Settings -> Secrets and variables -> Actions:"
 echo "========================================================================"
+echo "• Variable Name : BACKEND_API_URL"
+echo "• Variable Value: $BACKEND_API_URL"
+echo ""
 echo "• Variable Name : AZURE_STORAGE_ACCOUNT"
 echo "• Variable Value: $ST_WEB_NAME"
 echo ""
