@@ -63,3 +63,9 @@ variable "sql_script_path" {
   default     = "../database/01_schema_and_seed.sql"
   description = "Ruta al archivo SQL de inicialización (apunta por defecto a ../database/01_schema_and_seed.sql o a la ruta del repositorio Backend)"
 }
+
+variable "enable_frontdoor" {
+  type        = bool
+  default     = false
+  description = "Habilita Azure Front Door Standard con política WAF perimetral (Capa 7). Por defecto false para operar sin costo fijo; se activa en true durante evaluaciones o sustentación"
+}

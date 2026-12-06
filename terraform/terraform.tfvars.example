@@ -20,5 +20,8 @@ sql_sku_name            = "Basic"
 enable_sql_seed         = true
 sql_script_path         = "../database/01_schema_and_seed.sql"
 
+# Habilitar Azure Front Door Standard + WAF (true durante evaluaciones/sustentación; false en inactividad)
+enable_frontdoor        = false
+
 # IMPORTANTE: Reemplazar por una contraseña segura propia (mínimo 12 caracteres, mayúsculas, números y símbolos)
 sql_admin_password      = "UpnInventarioCloud2026!"

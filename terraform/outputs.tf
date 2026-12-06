@@ -37,3 +37,8 @@ output "sql_database_name" {
   value       = azurerm_mssql_database.db.name
   description = "Nombre de la base de datos creada en Azure SQL"
 }
+
+output "frontdoor_endpoint_url" {
+  value       = var.enable_frontdoor ? "https://${azurerm_cdn_frontdoor_endpoint.endpoint[0].host_name}" : null
+  description = "URL global HTTPS de Azure Front Door con protección WAF (si enable_frontdoor = true)"
+}
